@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - Naime Akter</title>
+<link rel="stylesheet" href="style_assignment2.css">
+<style>
+.button-resume {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 20px;
+  background-color: #000000;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+.button-resume:hover { background-color: #444444; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Welcome</h1>
+</header>
+
+<main>
+<section>
+<h2 id="welcome-msg"></h2>
+<p>Click the button below to access your resume.</p>
+<a href="index.html" class="button-resume" id="resume-button">Go to Resume</a>
+</section>
+</main>
+
+<script>
+// Only allow access if signed up
+if (localStorage.getItem('signedUp') !== 'true') {
+  alert('Please sign up first!');
+  window.location.href = 'signup.html';
+} else {
+  const userName = localStorage.getItem('userName');
+  document.getElementById('welcome-msg').innerText = `Welcome, ${userName}!`;
+}
+
+// When clicking Resume button, set a flag
+document.getElementById('resume-button').addEventListener('click', function(){
+  localStorage.setItem('welcomeAccess', 'true');
+});
+</script>
+</body>
+</html>
